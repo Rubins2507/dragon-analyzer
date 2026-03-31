@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon vs Tiger Predictor AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="dragon-text" style="color:#ff3333">DRAGON</span> 
+                <span class="vs">VS</span> 
+                <span class="tiger-text" style="color:#3377ff">TIGER</span>
+            </div>
+            <h2>AI Pattern Analyzer Bot</h2>
+            <p class="disclaimer">Note: This bot uses previous history patterns to predict. Not 100% accurate, use for entertainment!</p>
+        </header>
+
+        <div class="prediction-section">
+            <div class="oracle-ball" id="oracleBall">
+                <div class="inner-glow"></div>
+                <div class="prediction-content">
+                    <div id="predictionResult">WAITING...</div>
+                    <div id="predictionDetails" class="prediction-details"></div>
+                </div>
+            </div>
+            <button id="predictBtn" class="action-btn glow-btn" disabled>🔥 PREDICT NEXT SHOWDOWN 🔥</button>
+        </div>
+
+        <div class="tracker-section">
+            <h3>Prediction Tracker (Set of 10)</h3>
+            <div class="score-board">
+                <div class="scorebox win-box">
+                    <span>WINS</span>
+                    <div id="winCount">0</div>
+                </div>
+                <div class="scorebox tie-box">
+                    <span>TIES</span>
+                    <div id="tieTrackerCount">0</div>
+                </div>
+                <div class="scorebox lose-box">
+                    <span>LOSSES</span>
+                    <div id="loseCount">0</div>
+                </div>
+            </div>
+            <div class="tracker-buttons">
+                <button class="track-btn btn-win" onclick="trackResult('win')" disabled>✅ WIN</button>
+                <button class="track-btn btn-tie" onclick="trackResult('tie')" disabled>🤝 TIE</button>
+                <button class="track-btn btn-lose" onclick="trackResult('lose')" disabled>❌ LOSE</button>
+            </div>
+            <p id="trackerMessage" class="tracker-message">0 / 10 Checked</p>
+        </div>
+
+        <div class="input-section">
+            <h3>Enter Last Winning Results:</h3>
+            <div class="buttons-row">
+                <button class="win-btn dragon-btn" onclick="addHistory('Dragon')">DRAGON WON</button>
+                <button class="win-btn tie-btn" onclick="addHistory('Tie')">TIE</button>
+                <button class="win-btn tiger-btn" onclick="addHistory('Tiger')">TIGER WON</button>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3>Recent History Analytics</h3>
+            <div class="trend-meter-container">
+                <div class="trend-meter-bar" id="trendDragon"></div>
+                <div class="trend-meter-bar tie-meter" id="trendTie"></div>
+                <div class="trend-meter-bar" id="trendTiger"></div>
+            </div>
+            <div class="history-track" id="historyTrack">
+                <!-- History dots will appear here -->
+            </div>
+            <div class="stats">
+                <p>Dragon Dominance: <span id="statDragon">0</span>%</p>
+                <p>Tiger Dominance: <span id="statTiger">0</span>%</p>
+            </div>
+            <button id="resetBtn" class="text-btn" onclick="resetApp()">Clear History</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
